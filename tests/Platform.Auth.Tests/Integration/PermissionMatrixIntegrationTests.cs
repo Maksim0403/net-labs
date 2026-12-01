@@ -35,6 +35,9 @@ public class PermissionMatrixIntegrationTests : IClassFixture<WebApplicationFact
     {
         _paymentsFactory = paymentsFactory.WithWebHostBuilder(builder =>
         {
+            builder.UseSetting("AuthSettings:JwtIssuer", TestIssuer);
+            builder.UseSetting("AuthSettings:JwtAudience", "platform-services");
+            builder.UseSetting("AuthSettings:JwtSecret", TestJwtSecret);
             builder.ConfigureAppConfiguration((_, config) =>
             {
                 config.AddInMemoryCollection(new Dictionary<string, string?>

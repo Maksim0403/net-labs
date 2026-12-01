@@ -15,7 +15,7 @@ Audit basis: `01-instruction.html`, `02-structure.html`, and `03-criteria.html`.
 | Keycloak via Aspire with realm and service configuration | partial | `Platform.AppHost/AppHost.cs`, `Platform.Shared.Auth/` | Compiles; verify container connectivity, realm bootstrap, and runtime issuer settings. |
 | Pulumi realm, resource servers, scopes, role/permission matrix | partial | `infra/keycloak/Program.cs`, `ClientFactory.cs` | Verify `pulumi up`; eliminate hardcoded secrets and confirm all policy relationships. |
 | Pulumi clients and test users for all roles | partial | `infra/keycloak/Program.cs`, `ClientFactory.cs` | Verify users, clients, mappers, outputs, and provisioning idempotency. |
-| Local permission checks and matrix (`manager` PUT orders = OK, DELETE = 403) | partial | `Platform.Shared.Auth/Permissions/`, `Services/Shipping/`, `Services/Fleet/`, `Services/Payments/`, `tests/Platform.Auth.Tests/` | Orders/products matrix passes; Payments matrix still returns 401 for authenticated test tokens and needs fixture/runtime diagnosis. |
+| Local permission checks and matrix (`manager` PUT orders = OK, DELETE = 403) | partial | `Platform.Shared.Auth/Permissions/`, `Services/Shipping/`, `Services/Fleet/`, `Services/Payments/`, `tests/Platform.Auth.Tests/` | Orders/products and Payments matrix cases pass; two pre-existing JWT unit assertions remain failing. |
 | orders-api, products-api, payments-api | partial | `Services/Shipping/Shipping.Api/`, `Services/Fleet/Fleet.Api/`, `Services/Payments/Payments.Api/` | Confirm naming/route compatibility with the Lab 09 contract and complete required endpoint coverage. |
 | API Gateway and Aggregator integration | partial | `Platform.ApiGateway/`, `Platform.Aggregator/`, `Platform.AppHost/AppHost.cs` | Gateway and Aggregator compile; verify runtime YARP routing, authorization-before-proxying, forwarding, and token flow. |
 | Tests | partial | `tests/Platform.Auth.Tests/`, `lab-09/requests.http` | Discover/run tests after the solution builds; add missing endpoint/integration coverage. Compilation fixes completed; matrix execution remains. |
@@ -39,7 +39,7 @@ Audit basis: `01-instruction.html`, `02-structure.html`, and `03-criteria.html`.
 
 - Build-errors item completed: added the missing Aspire PostgreSQL hosting package and aligned permission-test fixtures with current shipping DTOs. AppHost and `Platform.Auth.Tests` build successfully.
 - Assumption: existing endpoint names (`Shipping` for orders and `Fleet` for products) are the established Lab 02/03 services and will be kept unless tests prove a compatibility gap.
-- Permission item result: orders/products endpoint tests pass; 46/57 auth tests pass, with 11 Payments cases failing as 401 instead of expected 200/403.
+- Permission item result: all endpoint matrix cases pass; 55/57 tests pass, with two JWT unit assertions still failing.
 - Authentication approaches item result: Auth.Api, IdentityServer, and Keycloak Pulumi projects compile; runtime provisioning/flow verification remains.
 - Gateway/Aggregator item result: both projects compile; runtime integration remains.
 - Postman/README item result: request artifacts cover the three auth approaches and permission examples; README criteria links are portable.
