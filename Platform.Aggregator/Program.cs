@@ -6,6 +6,7 @@ using Grpc.Net.Client.Configuration;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Platform.Aggregator.Clients;
 using Platform.Aggregator.HealthChecks;
+using Platform.Aggregator.Security;
 using Platform.ServiceDefaults;
 using Polly;
 using Reviews.Grpc;
@@ -17,6 +18,9 @@ builder.AddServiceDefaults();
 
 // Redis через Aspire-інтеграцію для кешування агрегованих результатів (Частина 5.3)
 builder.AddRedisDistributedCache("redis");
+builder.Services.AddMemoryCache();
+builder.Services.AddHttpClient("IdentityServerToken");
+builder.Services.AddTransient<ClientCredentialsTokenHandler>();
 
 AppContext.SetSwitch("System.Net.Http.SocketsHttpHandler.Http2UnencryptedSupport", true);
 
@@ -97,6 +101,7 @@ builder.Services.AddHttpClient<ShippingClient>(client =>
 {
     client.BaseAddress = new Uri("http://shipping-api");
 })
+.AddHttpMessageHandler<ClientCredentialsTokenHandler>()
 .RemoveAllResilienceHandlers()
 .AddStandardResilienceHandler(o =>
 {
@@ -121,6 +126,7 @@ builder.Services.AddHttpClient<ShippingClient>(client =>
 });
 
 builder.Services.AddHttpClient<OrdersClient>(client => client.BaseAddress = new Uri("http://shipping-api"))
+    .AddHttpMessageHandler<ClientCredentialsTokenHandler>()
     .RemoveAllResilienceHandlers()
     .AddStandardResilienceHandler(o =>
     {
@@ -137,6 +143,7 @@ builder.Services.AddHttpClient<FleetClient>(client =>
 {
     client.BaseAddress = new Uri("http://fleet-api");
 })
+.AddHttpMessageHandler<ClientCredentialsTokenHandler>()
 .RemoveAllResilienceHandlers()
 .AddStandardResilienceHandler(o =>
 {

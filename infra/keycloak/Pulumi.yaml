@@ -1,0 +1,4 @@
+name: keycloak-iac
+runtime: dotnet
+description: Keycloak realm, resource servers, scopes, roles, clients and test users for Lab 09
+

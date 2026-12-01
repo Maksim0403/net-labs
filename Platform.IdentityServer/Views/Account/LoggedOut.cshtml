@@ -1,0 +1,13 @@
+@model Platform.IdentityServer.Quickstart.Account.LoggedOutViewModel
+
+<div class="card p-4">
+    <h2>Вихід виконано</h2>
+    <p>Ви успішно вийшли з облікового запису.</p>
+    @if (!string.IsNullOrEmpty(Model.PostLogoutRedirectUri))
+    {
+        <div>
+            Натисніть <a href="@Model.PostLogoutRedirectUri">тут</a>, щоб повернутися до застосунку <strong>@Model.ClientName</strong>.
+        </div>
+    }
+</div>
+

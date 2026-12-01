@@ -28,6 +28,7 @@
 	</ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\..\..\Platform.ServiceDefaults\Platform.ServiceDefaults.csproj" />
+		<ProjectReference Include="..\..\..\Platform.Shared.Auth\Platform.Shared.Auth.csproj" />
 		<ProjectReference Include="..\..\..\Platform.EventBus\Platform.EventBus.csproj" />
 		<ProjectReference Include="..\Fleet.Bll\Fleet.Bll.csproj" />
 	</ItemGroup>
