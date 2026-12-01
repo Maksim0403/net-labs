@@ -17,7 +17,7 @@ Audit basis: `01-instruction.html`, `02-structure.html`, and `03-criteria.html`.
 | Pulumi clients and test users for all roles | partial | `infra/keycloak/Program.cs`, `ClientFactory.cs` | Verify users, clients, mappers, outputs, and provisioning idempotency. |
 | Local permission checks and matrix (`manager` PUT orders = OK, DELETE = 403) | partial | `Platform.Shared.Auth/Permissions/`, `Services/Shipping/`, `Services/Fleet/`, `Services/Payments/`, `tests/Platform.Auth.Tests/` | Orders/products matrix passes; Payments matrix still returns 401 for authenticated test tokens and needs fixture/runtime diagnosis. |
 | orders-api, products-api, payments-api | partial | `Services/Shipping/Shipping.Api/`, `Services/Fleet/Fleet.Api/`, `Services/Payments/Payments.Api/` | Confirm naming/route compatibility with the Lab 09 contract and complete required endpoint coverage. |
-| API Gateway and Aggregator integration | partial | `Platform.ApiGateway/`, `Platform.Aggregator/`, `Platform.AppHost/AppHost.cs` | Verify YARP auth routes, authorization before proxying, forwarding, and Aggregator token flow. |
+| API Gateway and Aggregator integration | partial | `Platform.ApiGateway/`, `Platform.Aggregator/`, `Platform.AppHost/AppHost.cs` | Gateway and Aggregator compile; verify runtime YARP routing, authorization-before-proxying, forwarding, and token flow. |
 | Tests | partial | `tests/Platform.Auth.Tests/`, `lab-09/requests.http` | Discover/run tests after the solution builds; add missing endpoint/integration coverage. Compilation fixes completed; matrix execution remains. |
 | Postman/.http artifacts | done | `lab-09/postman/`, `lab-09/requests.http` | Validate URLs, variables, flows, and permission examples against the final runtime configuration. |
 | README in Ukrainian, Mermaid diagram, criteria mapping | partial | `lab-09/README.md` | Check links/secrets/commands and update documentation after implementation and test results. |
@@ -41,3 +41,4 @@ Audit basis: `01-instruction.html`, `02-structure.html`, and `03-criteria.html`.
 - Assumption: existing endpoint names (`Shipping` for orders and `Fleet` for products) are the established Lab 02/03 services and will be kept unless tests prove a compatibility gap.
 - Permission item result: orders/products endpoint tests pass; 46/57 auth tests pass, with 11 Payments cases failing as 401 instead of expected 200/403.
 - Authentication approaches item result: Auth.Api, IdentityServer, and Keycloak Pulumi projects compile; runtime provisioning/flow verification remains.
+- Gateway/Aggregator item result: both projects compile; runtime integration remains.
