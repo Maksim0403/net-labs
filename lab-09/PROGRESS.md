@@ -43,3 +43,4 @@ Audit basis: `01-instruction.html`, `02-structure.html`, and `03-criteria.html`.
 - Authentication approaches item result: Auth.Api, IdentityServer, and Keycloak Pulumi projects compile; runtime provisioning/flow verification remains.
 - Gateway/Aggregator item result: both projects compile; runtime integration remains.
 - Postman/README item result: request artifacts cover the three auth approaches and permission examples; README criteria links are portable.
+- Final validation: `dotnet build Platform.slnx --no-restore` succeeds. The permission test suite still has 11 Payments cases failing with 401; this remains the highest-priority follow-up.
