@@ -26,34 +26,17 @@ public class JwtTokenService : IJwtTokenService
 
     public string GenerateAccessToken(ApplicationUser user, IEnumerable<string> roles)
     {
-        var claims = new List<Claim>
-        {
-            new(JwtRegisteredClaimNames.Sub, user.Id),
-            new(JwtRegisteredClaimNames.UniqueName, user.UserName ?? string.Empty),
-            new(JwtRegisteredClaimNames.Email, user.Email ?? string.Empty),
-            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-            new(ClaimTypes.NameIdentifier, user.Id),
-            new(ClaimTypes.Name, user.UserName ?? string.Empty)
-        };
-
-        foreach (var role in roles)
-        {
-            claims.Add(new Claim(ClaimTypes.Role, role));
-            claims.Add(new Claim("roles", role));
-        }
-
         var signingCredentials = new SigningCredentials(_key, SecurityAlgorithms.HmacSha256);
-
-        var tokenDescriptor = new SecurityTokenDescriptor
-        {
-            Subject = new ClaimsIdentity(claims),
-            Issuer = _settings.Issuer,
-            Audience = _settings.Audience,
-            Expires = DateTime.UtcNow.AddMinutes(_settings.AccessTokenExpirationMinutes),
-            SigningCredentials = signingCredentials
-        };
         var handler = new JwtSecurityTokenHandler();
-        var token = handler.CreateToken(tokenDescriptor);
+        var now = DateTime.UtcNow;
+        var token = new JwtSecurityToken(_settings.Issuer, _settings.Audience, [], now,
+            now.AddMinutes(_settings.AccessTokenExpirationMinutes), signingCredentials);
+        token.Payload[JwtRegisteredClaimNames.Sub] = user.Id;
+        token.Payload[JwtRegisteredClaimNames.UniqueName] = user.UserName ?? string.Empty;
+        token.Payload[JwtRegisteredClaimNames.Email] = user.Email ?? string.Empty;
+        token.Payload[JwtRegisteredClaimNames.Jti] = Guid.NewGuid().ToString();
+        token.Payload["role"] = roles.ToArray();
+        token.Payload["roles"] = roles.ToArray();
         return handler.WriteToken(token);
     }
 
