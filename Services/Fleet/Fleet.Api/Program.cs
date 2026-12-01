@@ -13,8 +13,10 @@ using Fleet.Dal.Seeding;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Microsoft.OpenApi.Models;
 using Platform.EventBus;
 using Platform.ServiceDefaults;
+using Platform.Shared.Auth.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -82,9 +84,33 @@ builder.Services.AddAutoMapper(cfg => cfg.AddProfile<FleetProfile>());
 // FluentValidation
 builder.Services.AddValidatorsFromAssemblyContaining<CreateCourierDtoValidator>();
 
+builder.Services.AddPlatformAuth(builder.Configuration, "products-api");
+
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Fleet (Products) API", Version = "v1" });
+    c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Description = "JWT Authorization header using Bearer scheme.",
+        Name = "Authorization",
+        In = ParameterLocation.Header,
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT"
+    });
+    c.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" }
+            },
+            Array.Empty<string>()
+        }
+    });
+});
 
 // ProblemDetails & ExceptionHandler
 builder.Services.AddProblemDetails(o => o.CustomizeProblemDetails = ctx =>
@@ -121,6 +147,9 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapControllers();
 app.MapGrpcService<FleetGrpcService>();

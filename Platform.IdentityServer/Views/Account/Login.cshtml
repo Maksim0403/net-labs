@@ -1,0 +1,40 @@
+@model Platform.IdentityServer.Quickstart.Account.LoginViewModel
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4>Вхід у систему (OAuth 2.0 / OIDC)</h4>
+            </div>
+            <div class="card-body">
+                <form asp-route="Login">
+                    <input type="hidden" asp-for="ReturnUrl" />
+
+                    <div class="mb-3">
+                        <label asp-for="Username" class="form-label">Ім'я користувача</label>
+                        <input asp-for="Username" class="form-control" autofocus />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">Пароль</label>
+                        <input type="password" asp-for="Password" class="form-control" />
+                    </div>
+
+                    @if (Model.AllowRememberLogin)
+                    {
+                        <div class="mb-3 form-check">
+                            <input class="form-check-input" asp-for="RememberLogin">
+                            <label class="form-check-label" asp-for="RememberLogin">Запам'ятати мене</label>
+                        </div>
+                    }
+
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" name="button" value="login">Увійти</button>
+                        <button class="btn btn-secondary" name="button" value="cancel">Скасувати</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+

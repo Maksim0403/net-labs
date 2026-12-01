@@ -26,18 +26,24 @@ public class JwtTokenService : IJwtTokenService
 
     public string GenerateAccessToken(ApplicationUser user, IEnumerable<string> roles)
     {
-        var signingCredentials = new SigningCredentials(_key, SecurityAlgorithms.HmacSha256);
-        var handler = new JwtSecurityTokenHandler();
         var now = DateTime.UtcNow;
-        var token = new JwtSecurityToken(_settings.Issuer, _settings.Audience, [], now,
-            now.AddMinutes(_settings.AccessTokenExpirationMinutes), signingCredentials);
-        token.Payload[JwtRegisteredClaimNames.Sub] = user.Id;
-        token.Payload[JwtRegisteredClaimNames.UniqueName] = user.UserName ?? string.Empty;
-        token.Payload[JwtRegisteredClaimNames.Email] = user.Email ?? string.Empty;
-        token.Payload[JwtRegisteredClaimNames.Jti] = Guid.NewGuid().ToString();
-        token.Payload["role"] = roles.ToArray();
-        token.Payload["roles"] = roles.ToArray();
-        return handler.WriteToken(token);
+
+        var payload = new JwtPayload
+        {
+            [JwtRegisteredClaimNames.Iss] = _settings.Issuer,
+            [JwtRegisteredClaimNames.Aud] = _settings.Audience,
+            [JwtRegisteredClaimNames.Sub] = user.Id,
+            [JwtRegisteredClaimNames.UniqueName] = user.UserName ?? string.Empty,
+            [JwtRegisteredClaimNames.Email] = user.Email ?? string.Empty,
+            [JwtRegisteredClaimNames.Jti] = Guid.NewGuid().ToString(),
+            [JwtRegisteredClaimNames.Nbf] = new DateTimeOffset(now).ToUnixTimeSeconds(),
+            [JwtRegisteredClaimNames.Iat] = new DateTimeOffset(now).ToUnixTimeSeconds(),
+            [JwtRegisteredClaimNames.Exp] = new DateTimeOffset(now.AddMinutes(_settings.AccessTokenExpirationMinutes)).ToUnixTimeSeconds(),
+            ["role"] = roles.ToArray()
+        };
+
+        var header = new JwtHeader(new SigningCredentials(_key, SecurityAlgorithms.HmacSha256));
+        return new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken(header, payload));
     }
 
     public RefreshToken GenerateRefreshToken(string userId)
@@ -45,11 +51,10 @@ public class JwtTokenService : IJwtTokenService
         var randomBytes = new byte[64];
         using var rng = RandomNumberGenerator.Create();
         rng.GetBytes(randomBytes);
-        var rawToken = Convert.ToBase64String(randomBytes);
 
         return new RefreshToken
         {
-            Token = rawToken,
+            Token = Convert.ToBase64String(randomBytes),
             UserId = userId,
             CreatedAt = DateTime.UtcNow,
             ExpiresAt = DateTime.UtcNow.AddDays(_settings.RefreshTokenExpirationDays)
@@ -64,8 +69,7 @@ public class JwtTokenService : IJwtTokenService
 
     public ClaimsPrincipal? ValidateToken(string token)
     {
-        var handler = new JwtSecurityTokenHandler();
-        var validationParameters = new TokenValidationParameters
+        var parameters = new TokenValidationParameters
         {
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = _key,
@@ -74,15 +78,15 @@ public class JwtTokenService : IJwtTokenService
             ValidateAudience = true,
             ValidAudience = _settings.Audience,
             ValidateLifetime = true,
-            ClockSkew = TimeSpan.Zero
+            ClockSkew = TimeSpan.FromSeconds(30),
+            RoleClaimType = ClaimTypes.Role
         };
 
         try
         {
-            var principal = handler.ValidateToken(token, validationParameters, out var validatedToken);
-            return validatedToken is JwtSecurityToken ? principal : null;
+            return new JwtSecurityTokenHandler().ValidateToken(token, parameters, out _);
         }
-        catch
+        catch (Exception ex) when (ex is SecurityTokenException or ArgumentException)
         {
             return null;
         }

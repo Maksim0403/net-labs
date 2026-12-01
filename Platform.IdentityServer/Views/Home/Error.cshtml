@@ -1,0 +1,11 @@
+@model Platform.IdentityServer.Quickstart.ErrorViewModel
+
+<div class="card border-danger p-4">
+    <h2 class="text-danger">Помилка авторизації</h2>
+    @if (Model?.Error != null)
+    {
+        <p><strong>Помилка:</strong> @Model.Error.Error</p>
+        <p><strong>Опис:</strong> @Model.Error.ErrorDescription</p>
+    }
+</div>
+

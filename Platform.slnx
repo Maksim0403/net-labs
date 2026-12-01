@@ -5,9 +5,20 @@
   </Folder>
   <Folder Name="/Platform/">
     <Project Path="Platform.ServiceDefaults/Platform.ServiceDefaults.csproj" />
+    <Project Path="Platform.Shared.Auth/Platform.Shared.Auth.csproj" />
     <Project Path="Platform.ApiGateway/Platform.ApiGateway.csproj" />
     <Project Path="Platform.Aggregator/Platform.Aggregator.csproj" />
     <Project Path="Platform.EventBus/Platform.EventBus.csproj" />
+    <Project Path="Platform.IdentityServer/Platform.IdentityServer.csproj" />
+  </Folder>
+  <Folder Name="/Services/Auth/">
+    <Project Path="Services/Auth/Auth.Api/Auth.Api.csproj" />
+  </Folder>
+  <Folder Name="/Services/Payments/">
+    <Project Path="Services/Payments/Payments.Api/Payments.Api.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="tests/Platform.Auth.Tests/Platform.Auth.Tests.csproj" />
   </Folder>
   <Folder Name="/Services/Shipping/">
     <Project Path="Services/Shipping/Shipping.Api/Shipping.Api.csproj" />
