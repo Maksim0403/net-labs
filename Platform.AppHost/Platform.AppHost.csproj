@@ -13,6 +13,7 @@
 	<ItemGroup>
 		<PackageReference Include="Aspire.Hosting.AppHost" Version="9.0.0" />
 		<PackageReference Include="Aspire.Hosting.MongoDB" Version="9.0.0" />
+		<PackageReference Include="Aspire.Hosting.PostgreSQL" Version="9.0.0" />
 		<PackageReference Include="Aspire.Hosting.RabbitMQ" Version="9.0.0" />
 		<PackageReference Include="Aspire.Hosting.Redis" Version="9.0.0" />
 		<PackageReference Include="Aspire.Hosting.SqlServer" Version="9.0.0" />
@@ -22,7 +23,10 @@
 		<ProjectReference Include="..\Platform.Aggregator\Platform.Aggregator.csproj" />
 		<ProjectReference Include="..\Platform.ApiGateway\Platform.ApiGateway.csproj" />
 		<ProjectReference Include="..\Platform.DatabaseInitializer\Platform.DatabaseInitializer.csproj" />
+		<ProjectReference Include="..\Platform.IdentityServer\Platform.IdentityServer.csproj" />
+		<ProjectReference Include="..\Services\Auth\Auth.Api\Auth.Api.csproj" />
 		<ProjectReference Include="..\Services\Fleet\Fleet.Api\Fleet.Api.csproj" />
+		<ProjectReference Include="..\Services\Payments\Payments.Api\Payments.Api.csproj" />
 		<ProjectReference Include="..\Services\Reviews\Reviews.WebApi\Reviews.WebApi.csproj" />
 		<ProjectReference Include="..\Services\Shipping\Shipping.Api\Shipping.Api.csproj" />
 	</ItemGroup>
