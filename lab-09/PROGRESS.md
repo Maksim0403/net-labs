@@ -19,8 +19,8 @@ Audit basis: `01-instruction.html`, `02-structure.html`, and `03-criteria.html`.
 | orders-api, products-api, payments-api | partial | `Services/Shipping/Shipping.Api/`, `Services/Fleet/Fleet.Api/`, `Services/Payments/Payments.Api/` | Confirm naming/route compatibility with the Lab 09 contract and complete required endpoint coverage. |
 | API Gateway and Aggregator integration | partial | `Platform.ApiGateway/`, `Platform.Aggregator/`, `Platform.AppHost/AppHost.cs` | Gateway and Aggregator compile; verify runtime YARP routing, authorization-before-proxying, forwarding, and token flow. |
 | Tests | partial | `tests/Platform.Auth.Tests/`, `lab-09/requests.http` | Discover/run tests after the solution builds; add missing endpoint/integration coverage. Compilation fixes completed; matrix execution remains. |
-| Postman/.http artifacts | done | `lab-09/postman/`, `lab-09/requests.http` | Validate URLs, variables, flows, and permission examples against the final runtime configuration. |
-| README in Ukrainian, Mermaid diagram, criteria mapping | partial | `lab-09/README.md` | Check links/secrets/commands and update documentation after implementation and test results. |
+| Postman/.http artifacts | done | `lab-09/postman/`, `lab-09/requests.http` | URLs, variables, auth flows, and manager 200/403 examples are present; runtime validation remains. |
+| README in Ukrainian, Mermaid diagram, criteria mapping | done | `lab-09/README.md` | Replaced machine-specific absolute criteria links with portable repository-relative links. |
 
 ## Ordered remaining tasks
 
@@ -42,3 +42,4 @@ Audit basis: `01-instruction.html`, `02-structure.html`, and `03-criteria.html`.
 - Permission item result: orders/products endpoint tests pass; 46/57 auth tests pass, with 11 Payments cases failing as 401 instead of expected 200/403.
 - Authentication approaches item result: Auth.Api, IdentityServer, and Keycloak Pulumi projects compile; runtime provisioning/flow verification remains.
 - Gateway/Aggregator item result: both projects compile; runtime integration remains.
+- Postman/README item result: request artifacts cover the three auth approaches and permission examples; README criteria links are portable.
