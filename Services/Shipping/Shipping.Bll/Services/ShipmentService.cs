@@ -37,7 +37,6 @@ public sealed class ShipmentService : IShipmentService
         return shipments.Select(_mapper.Map<ShipmentDto>).ToList();
     }
 
-    /// <summary>Створення відправлення з перевіркою існування клієнта.</summary>
     public async Task<ShipmentDto> CreateAsync(CreateShipmentDto input, CancellationToken ct = default)
     {
         using var activity = ActivitySource.StartActivity("Shipping.CreateShipment");
@@ -88,7 +87,6 @@ public sealed class ShipmentService : IShipmentService
         return _mapper.Map<ShipmentDto>(created);
     }
 
-    /// <summary>Підтвердження відправлення та оновлення клієнта в одній транзакції UoW.</summary>
     public async Task ConfirmAsync(long shipmentId, CancellationToken ct = default)
     {
         using var activity = ActivitySource.StartActivity("Shipping.ConfirmShipment");

@@ -4,9 +4,6 @@ using Reviews.Domain.Repositories;
 
 namespace Reviews.WebApi.IntegrationEvents;
 
-/// <summary>
-/// Обробник події зміни назви товару (Лаб. 08): оновлює денормалізовану назву в усіх відгуках про товар.
-/// </summary>
 public class ProductRenamedHandler(
     IReviewRepository reviewRepository,
     IProcessedEventRepository processedEventRepository,

@@ -2,7 +2,6 @@ using Platform.EventBus.Events;
 
 namespace Fleet.Api.IntegrationEvents;
 
-// Незмінні integration events з EventId і CorrelationId (Частина 2.1, Критерій 4)
 public abstract record IntegrationEvent : Platform.EventBus.Events.IntegrationEvent;
 
 public record ProductPriceChangedEvent(int ProductId, string ProductName, decimal OldPrice, decimal NewPrice)

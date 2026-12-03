@@ -4,7 +4,6 @@ using Reviews.Domain.Repositories;
 
 namespace Reviews.Application.Validators;
 
-/// <summary>Валідатор команди створення відгуку з асинхронним правилом перевірки унікальності в БД.</summary>
 public sealed class CreateReviewCommandValidator : AbstractValidator<CreateReviewCommand>
 {
     private static readonly string[] AllowedTypes = { "rating", "photo_review", "text" };

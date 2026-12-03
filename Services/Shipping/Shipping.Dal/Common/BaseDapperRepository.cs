@@ -4,7 +4,6 @@ using Microsoft.Data.SqlClient;
 
 namespace Shipping.Dal.Common;
 
-/// <summary>Базовий CRUD репозиторій на основі Dapper.</summary>
 public abstract class BaseDapperRepository<T> where T : class
 {
     protected readonly SqlConnection Connection;
@@ -46,7 +45,6 @@ public abstract class BaseDapperRepository<T> where T : class
         return rows.AsList();
     }
 
-    /// <summary>Додавання нової сутності.</summary>
     public abstract Task<long> AddAsync(T entity, CancellationToken ct = default);
 
     public virtual async Task<bool> DeleteAsync(long id, CancellationToken ct = default)

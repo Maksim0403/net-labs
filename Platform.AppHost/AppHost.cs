@@ -28,15 +28,12 @@ var mongoPassword = builder.AddParameter(
 var mongodb = builder.AddMongoDB("mongodb", password: mongoPassword).WithDataVolume();
 var trackingDb = mongodb.AddDatabase("trackingdb", "trackingdb");
 
-// Redis для розподіленого кешування (Лаб. 07)
 var redis = builder.AddRedis("redis").WithDataVolume();
 
-// RabbitMQ для асинхронного обміну повідомленнями (Лаб. 08)
 var rabbit = builder.AddRabbitMQ("messaging")
     .WithDataVolume()
     .WithManagementPlugin();
 
-// Keycloak + PostgreSQL (Лаб. 09, Траєкторія А — контейнер з PostgreSQL і постійним сховищем)
 var pgPassword = builder.AddParameter(
     "pg-password",
     builder.Configuration["Parameters:pg-password"] ?? "Postgres_Strong_Password123!",
@@ -63,7 +60,6 @@ var databaseInitializer = builder
     .WithReference(shippingDb)
     .WaitFor(sql);
 
-// Auth Service — ASP.NET Identity + JWT (Лаб. 09, Ч.1)
 var authApi = builder.AddProject<Projects.Auth_Api>("auth-api")
     .WithReference(identityDb)
     .WaitFor(sql)
@@ -72,7 +68,6 @@ var authApi = builder.AddProject<Projects.Auth_Api>("auth-api")
     .WithHttpEndpoint(port: 5011, name: "http")
     .WithExternalHttpEndpoints();
 
-// Duende IdentityServer — OAuth 2.0 / OIDC (Лаб. 09, Ч.2)
 var identityServer = builder.AddProject<Projects.Platform_IdentityServer>("identityserver")
     .WithReference(identityServerDb)
     .WaitFor(sql)
@@ -113,7 +108,6 @@ var reviewsWebApi = builder.AddProject<Projects.Reviews_WebApi>("reviews-webapi"
     .WithHttpHealthCheck("/health")
     .WithExternalHttpEndpoints();
 
-// Payments Service — Permission-based демо-сервіс (Лаб. 09, Ч.3)
 var paymentsApi = builder.AddProject<Projects.Payments_Api>("payments-api")
     .WithEnvironment("AuthSettings__JwtSecret", jwtSecret)
     .WithEnvironment("AuthSettings__IdentityServerAuthority", identityServer.GetEndpoint("http"))

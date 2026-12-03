@@ -1,6 +1,5 @@
 namespace Reviews.Infrastructure.Configuration;
 
-/// <summary>Параметри підключення та налаштування бази даних MongoDB.</summary>
 public sealed class MongoDbSettings
 {
     public const string SectionName = "MongoDb";

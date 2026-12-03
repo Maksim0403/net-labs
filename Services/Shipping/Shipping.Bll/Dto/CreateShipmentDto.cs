@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Shipping.Bll.Dto;
 
-// Крок C.3: модельна валідація на рівні API через DataAnnotations.
 public class CreateShipmentItemDto
 {
     [Range(1, long.MaxValue)]

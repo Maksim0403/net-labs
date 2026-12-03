@@ -3,7 +3,6 @@ using Microsoft.Data.SqlClient;
 
 namespace Shipping.Dal.Common;
 
-/// <summary>Базовий клас для репозиторіїв на чистому ADO.NET.</summary>
 public abstract class RepositoryBase
 {
     protected readonly SqlConnection Connection;

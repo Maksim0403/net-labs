@@ -6,9 +6,6 @@ using Shipping.Bll.Dto;
 
 namespace Shipping.Api.Controllers;
 
-/// <summary>
-/// REST-ендпоінти замовлень відповідно до матриці permissions (Таблиця 3.3.1).
-/// </summary>
 [ApiController]
 [Route("orders")]
 [Route("api/orders")]

@@ -11,7 +11,6 @@ public interface ICatalogService
     Task RenameProductAsync(int id, string newName, CancellationToken ct = default);
 }
 
-// Публікація подій лише після успішного збереження змін (Частина 2.3, Критерій 6)
 public class CatalogService(
     IUnitOfWork uow,
     IEventPublisher publisher,
@@ -20,10 +19,8 @@ public class CatalogService(
 {
     public async Task ChangePriceAsync(int id, decimal newPrice, CancellationToken ct = default)
     {
-        // 1) Зміни збережено в БД
         await uow.SaveChangesAsync(ct);
 
-        // 2) Лише після успішного збереження — публікація події
         await publisher.PublishAsync(
             new ProductPriceChangedEvent(id, $"Product {id}", 100m, newPrice)
             {
@@ -38,10 +35,8 @@ public class CatalogService(
 
     public async Task RenameProductAsync(int id, string newName, CancellationToken ct = default)
     {
-        // 1) Зміни збережено в БД
         await uow.SaveChangesAsync(ct);
 
-        // 2) Публікація події перейменування товару
         await publisher.PublishAsync(
             new ProductRenamedEvent(id, $"Product {id}", newName)
             {

@@ -4,7 +4,6 @@ using Shipping.Domain.Models;
 
 namespace Shipping.Bll.Mapping;
 
-/// <summary>Крок C.1. Централізований профіль AutoMapper, зареєстрований у Program.cs.</summary>
 public class ShippingProfile : Profile
 {
     public ShippingProfile()

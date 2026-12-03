@@ -1,5 +1,3 @@
-# Контекст збірки — корінь репозиторію:
-#   docker build -f Services/Fleet/Fleet.Api/Dockerfile -t fleet-api .
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
 COPY Services/Fleet/Fleet.Domain/Fleet.Domain.csproj Services/Fleet/Fleet.Domain/

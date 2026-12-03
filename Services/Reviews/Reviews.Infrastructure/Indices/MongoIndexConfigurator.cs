@@ -5,7 +5,6 @@ using Reviews.Infrastructure.Context;
 
 namespace Reviews.Infrastructure.Indices;
 
-/// <summary>Сервіс створення унікальних, складених і текстових індексів у колекціях MongoDB.</summary>
 public sealed class MongoIndexConfigurator : IIndexConfigurator
 {
     private readonly MongoDbContext _context;
@@ -25,25 +24,21 @@ public sealed class MongoIndexConfigurator : IIndexConfigurator
         {
             var indexModels = new List<CreateIndexModel<Review>>
             {
-                // Складений індекс (кур'єр + дата)
                 new(
                     Builders<Review>.IndexKeys.Ascending(r => r.CourierId).Descending(r => r.CreatedAt),
                     new CreateIndexOptions { Name = "ix_courier_created" }
                 ),
 
-                // Унікальний індекс (відправлення + клієнт) для запобігання дублікатів відгуків
                 new(
                     Builders<Review>.IndexKeys.Ascending(r => r.ShipmentId).Ascending(r => r.CustomerId),
                     new CreateIndexOptions { Name = "ux_shipment_customer", Unique = true }
                 ),
 
-                // Звичайний індекс за відправленням
                 new(
                     Builders<Review>.IndexKeys.Ascending(r => r.ShipmentId),
                     new CreateIndexOptions { Name = "ix_shipment" }
                 ),
 
-                // Текстовий індекс для повнотекстового пошуку за відгуками
                 new(
                     Builders<Review>.IndexKeys.Text(r => r.Text),
                     new CreateIndexOptions { Name = "ix_text_search" }

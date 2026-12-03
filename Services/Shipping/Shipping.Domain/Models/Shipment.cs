@@ -1,6 +1,5 @@
 namespace Shipping.Domain.Models;
 
-/// <summary>Агрегат-корінь відправлення.</summary>
 public class Shipment
 {
     public long Id { get; set; }

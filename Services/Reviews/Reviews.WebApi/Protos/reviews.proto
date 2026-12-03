@@ -3,7 +3,6 @@ syntax = "proto3";
 option csharp_namespace = "Reviews.Grpc";
 package reviews;
 
-// Читання відгуків для внутрішніх сервісів
 service ReviewsService {
   rpc GetReviewsByShipment (GetReviewsByShipmentRequest) returns (ReviewsReply);
 }

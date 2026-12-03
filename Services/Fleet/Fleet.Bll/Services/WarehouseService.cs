@@ -15,7 +15,6 @@ public interface IWarehouseService
 
 public sealed class WarehouseService(IUnitOfWork uow, IMapper mapper) : IWarehouseService
 {
-    // Explicit Loading: склад окремо, транспорт окремим запитом
     public async Task<WarehouseWithVehiclesDto> GetWithVehiclesAsync(long id, CancellationToken ct = default)
     {
         var warehouse = await uow.Warehouses.GetWithVehiclesAsync(id, ct)

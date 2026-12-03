@@ -27,7 +27,6 @@ public class CourierDetailsDto : CourierDto
     public List<ZoneAssignmentDto> Zones { get; set; } = new();
 }
 
-// Прості правила — DataAnnotations; складніші (формат телефону) — FluentValidation.
 public class CreateCourierDto
 {
     [Range(1, long.MaxValue)]

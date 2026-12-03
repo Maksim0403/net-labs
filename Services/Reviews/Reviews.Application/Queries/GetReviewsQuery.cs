@@ -4,7 +4,6 @@ using Reviews.Application.DTOs;
 
 namespace Reviews.Application.Queries;
 
-/// <summary>Запит отримання пагінованого списку відгуків з фільтрацією.</summary>
 public sealed record GetReviewsQuery(
     long? CourierId = null,
     long? CustomerId = null,

@@ -6,7 +6,6 @@ using Reviews.Domain.Exceptions;
 
 namespace Reviews.WebApi.ErrorHandling;
 
-/// <summary>Централізований обробник винятків через ProblemDetails із підтримкою MongoDB-винятків.</summary>
 public sealed class GlobalExceptionHandler : IExceptionHandler
 {
     private readonly ILogger<GlobalExceptionHandler> _logger;

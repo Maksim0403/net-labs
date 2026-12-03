@@ -4,9 +4,6 @@ using Shipping.Dal.Abstractions;
 
 namespace Shipping.Api.IntegrationEvents;
 
-/// <summary>
-/// Сервіс доставки (Orders / Shipping): ідемпотентно оновлює денормалізований знімок кур'єра в замовленнях.
-/// </summary>
 public class CourierUpdatedHandler(IUnitOfWork uow, ILogger<CourierUpdatedHandler> logger)
 {
     public async Task HandleAsync(CourierUpdatedEvent e, CancellationToken ct)

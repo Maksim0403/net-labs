@@ -5,7 +5,6 @@ using Reviews.Infrastructure.Configuration;
 
 namespace Reviews.Infrastructure.Context;
 
-/// <summary>Контекст доступу до колекцій MongoDB з ініціалізацією налаштувань через IOptions.</summary>
 public class MongoDbContext
 {
     private readonly IMongoDatabase _database;

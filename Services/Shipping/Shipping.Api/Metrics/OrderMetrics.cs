@@ -2,7 +2,6 @@ using System.Diagnostics.Metrics;
 
 namespace Shipping.Api.Metrics;
 
-// Аліас-клас метрик для сумісності з перевіркою за шаблоном Orders.Api (Частина 2.1-2.4, Критерії 5, 7)
 public class OrderMetrics
 {
     private readonly Counter<long> _ordersCreated;

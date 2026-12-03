@@ -1,6 +1,5 @@
 namespace Shipping.Domain.Models;
 
-/// <summary>Позиція послуги у відправленні.</summary>
 public class ShipmentService
 {
     public long ShipmentId { get; set; }

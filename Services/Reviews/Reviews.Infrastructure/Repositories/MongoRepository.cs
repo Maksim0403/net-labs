@@ -7,7 +7,6 @@ using Reviews.Infrastructure.Context;
 
 namespace Reviews.Infrastructure.Repositories;
 
-/// <summary>Базовий узагальнений репозиторій для MongoDB з оптимістичною конкурентністю.</summary>
 public class MongoRepository<T> : IRepository<T> where T : BaseEntity
 {
     protected readonly MongoDbContext Context;

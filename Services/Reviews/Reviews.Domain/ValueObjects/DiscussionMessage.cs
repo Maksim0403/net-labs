@@ -3,7 +3,6 @@ using Reviews.Domain.Exceptions;
 
 namespace Reviews.Domain.ValueObjects;
 
-/// <summary>Незмінне повідомлення обговорення.</summary>
 public sealed class DiscussionMessage : ValueObject
 {
     public string Author { get; }

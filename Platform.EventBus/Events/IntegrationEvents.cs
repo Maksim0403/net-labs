@@ -1,6 +1,5 @@
 namespace Platform.EventBus.Events;
 
-// Базовий незмінний integration event з EventId, OccurredAt, CorrelationId (Частина 2.1, Критерій 4)
 public abstract record IntegrationEvent
 {
     public Guid EventId { get; init; } = Guid.NewGuid();

@@ -4,7 +4,6 @@ using Reviews.Application.Commands;
 
 namespace Reviews.Application.Validators;
 
-/// <summary>Валідатор команди видалення відгуку.</summary>
 public sealed class DeleteReviewCommandValidator : AbstractValidator<DeleteReviewCommand>
 {
     public DeleteReviewCommandValidator()

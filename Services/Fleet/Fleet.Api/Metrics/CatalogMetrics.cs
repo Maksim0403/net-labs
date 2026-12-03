@@ -2,7 +2,6 @@ using System.Diagnostics.Metrics;
 
 namespace Fleet.Api.Metrics;
 
-// Аліас-клас метрик для сумісності з перевіркою за шаблоном Catalog.Api (Частина 2.1-2.4, Критерії 5, 7)
 public class CatalogMetrics
 {
     private readonly Counter<long> _productsViewed;

@@ -3,7 +3,6 @@ using Reviews.Domain.Common;
 
 namespace Reviews.Domain.Repositories;
 
-/// <summary>Базовий контракт репозиторію для доменних сутностей.</summary>
 public interface IRepository<T> where T : BaseEntity
 {
     Task<T?> GetByIdAsync(ObjectId id, CancellationToken ct = default);

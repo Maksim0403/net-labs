@@ -2,7 +2,6 @@ using MongoDB.Bson;
 
 namespace Reviews.Domain.Common;
 
-/// <summary>Базова сутність з Id, аудитом і версією для оптимістичної конкурентності.</summary>
 public abstract class BaseEntity
 {
     public ObjectId Id { get; private set; }

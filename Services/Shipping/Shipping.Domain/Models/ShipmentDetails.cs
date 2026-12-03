@@ -1,6 +1,5 @@
 namespace Shipping.Domain.Models;
 
-/// <summary>1:1 зі Shipment (PK = FK у БД).</summary>
 public class ShipmentDetails
 {
     public long ShipmentId { get; set; }

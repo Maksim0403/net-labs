@@ -5,7 +5,6 @@ using Reviews.Domain.ValueObjects;
 
 namespace Reviews.Domain.Entities;
 
-/// <summary>Доменна сутність обговорення до відгуку.</summary>
 public sealed class Discussion : BaseEntity
 {
     private readonly List<DiscussionMessage> _messages = new();

@@ -3,7 +3,6 @@ using Reviews.Application.DTOs;
 
 namespace Reviews.Application.Queries;
 
-/// <summary>Контракт оптимізованих запитів читання відгуків напряму з MongoDB.</summary>
 public interface IReviewQueries
 {
     Task<ReviewDto?> GetByIdAsync(string id, CancellationToken ct = default);

@@ -2,7 +2,6 @@ using RabbitMQ.Client;
 
 namespace Platform.EventBus.Topology;
 
-// Декларативна топологія: topic exchange, черги, bindings, DLX/DLQ (Частина 1.3, Критерій 3)
 public static class Topology
 {
     public const string CatalogEventsExchange = "catalog-events";

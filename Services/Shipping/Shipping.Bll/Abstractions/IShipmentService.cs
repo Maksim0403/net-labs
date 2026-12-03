@@ -8,7 +8,6 @@ public interface IShipmentService
     Task<IReadOnlyList<ShipmentDto>> GetCustomerShipmentsAsync(long customerId, byte? status, int page, int pageSize, CancellationToken ct = default);
     Task<ShipmentDto> CreateAsync(CreateShipmentDto input, CancellationToken ct = default);
 
-    /// <summary>Підтвердження відправлення і оновлення клієнта в одній транзакції UoW.</summary>
     Task ConfirmAsync(long shipmentId, CancellationToken ct = default);
 
     Task ChangeStatusAsync(long shipmentId, string newStatus, CancellationToken ct = default);

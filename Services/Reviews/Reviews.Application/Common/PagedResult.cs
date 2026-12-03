@@ -1,6 +1,5 @@
 namespace Reviews.Application.Common;
 
-/// <summary>Результат пагінованої вибірки.</summary>
 public sealed class PagedResult<T>
 {
     public IReadOnlyList<T> Items { get; init; } = Array.Empty<T>();

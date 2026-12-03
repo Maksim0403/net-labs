@@ -7,7 +7,6 @@ using Reviews.Domain.ValueObjects;
 
 namespace Reviews.Infrastructure.Context;
 
-/// <summary>Централізована реєстрація конвенцій та BsonClassMap для доменних сутностей і Value Objects.</summary>
 public static class MongoClassMappings
 {
     private static readonly object SyncLock = new();
@@ -21,7 +20,6 @@ public static class MongoClassMappings
         {
             if (_isInitialized) return;
 
-            // Конвенція camelCase
             var conventionPack = new ConventionPack
             {
                 new CamelCaseElementNameConvention(),
@@ -29,7 +27,6 @@ public static class MongoClassMappings
             };
             ConventionRegistry.Register("camelCase", conventionPack, _ => true);
 
-            // Мапінг базової сутності
             if (!BsonClassMap.IsClassMapRegistered(typeof(BaseEntity)))
             {
                 BsonClassMap.RegisterClassMap<BaseEntity>(cm =>
@@ -42,7 +39,6 @@ public static class MongoClassMappings
                 });
             }
 
-            // Мапінг Value Object: Rating
             if (!BsonClassMap.IsClassMapRegistered(typeof(Rating)))
             {
                 BsonClassMap.RegisterClassMap<Rating>(cm =>
@@ -54,7 +50,6 @@ public static class MongoClassMappings
                 });
             }
 
-            // Мапінг Value Object: ReviewComment
             if (!BsonClassMap.IsClassMapRegistered(typeof(ReviewComment)))
             {
                 BsonClassMap.RegisterClassMap<ReviewComment>(cm =>
@@ -66,7 +61,6 @@ public static class MongoClassMappings
                 });
             }
 
-            // Мапінг Value Object: ReviewCriteria
             if (!BsonClassMap.IsClassMapRegistered(typeof(ReviewCriteria)))
             {
                 BsonClassMap.RegisterClassMap<ReviewCriteria>(cm =>
@@ -78,7 +72,6 @@ public static class MongoClassMappings
                 });
             }
 
-            // Мапінг Value Object: DiscussionMessage
             if (!BsonClassMap.IsClassMapRegistered(typeof(DiscussionMessage)))
             {
                 BsonClassMap.RegisterClassMap<DiscussionMessage>(cm =>
@@ -90,7 +83,6 @@ public static class MongoClassMappings
                 });
             }
 
-            // Мапінг доменної сутності: Review
             if (!BsonClassMap.IsClassMapRegistered(typeof(Review)))
             {
                 BsonClassMap.RegisterClassMap<Review>(cm =>
@@ -100,7 +92,6 @@ public static class MongoClassMappings
                 });
             }
 
-            // Мапінг доменної сутності: Incident
             if (!BsonClassMap.IsClassMapRegistered(typeof(Incident)))
             {
                 BsonClassMap.RegisterClassMap<Incident>(cm =>
@@ -109,7 +100,6 @@ public static class MongoClassMappings
                 });
             }
 
-            // Мапінг доменної сутності: Discussion
             if (!BsonClassMap.IsClassMapRegistered(typeof(Discussion)))
             {
                 BsonClassMap.RegisterClassMap<Discussion>(cm =>

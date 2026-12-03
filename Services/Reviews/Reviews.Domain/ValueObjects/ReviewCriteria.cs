@@ -3,7 +3,6 @@ using Reviews.Domain.Exceptions;
 
 namespace Reviews.Domain.ValueObjects;
 
-/// <summary>Незмінні критерії оцінювання відгуку (швидкість, ввічливість, пакування).</summary>
 public sealed class ReviewCriteria : ValueObject
 {
     public int Speed { get; }

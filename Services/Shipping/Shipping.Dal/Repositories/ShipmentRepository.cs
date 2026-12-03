@@ -8,7 +8,6 @@ using DbException = Microsoft.Data.SqlClient.SqlException;
 
 namespace Shipping.Dal.Repositories;
 
-/// <summary>Репозиторій відправлень на Dapper.</summary>
 public sealed class ShipmentRepository : BaseDapperRepository<Shipment>, IShipmentRepository
 {
     public ShipmentRepository(SqlConnection connection, Func<SqlTransaction?> currentTransaction)
@@ -44,7 +43,6 @@ public sealed class ShipmentRepository : BaseDapperRepository<Shipment>, IShipme
         return rows.AsList();
     }
 
-    /// <summary>Отримання відправлення з деталями та послугами (multi-mapping).</summary>
     public async Task<Shipment?> GetWithItemsAsync(long shipmentId, CancellationToken ct = default)
     {
         const string sql = @"

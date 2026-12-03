@@ -6,7 +6,6 @@ using Reviews.Infrastructure.Context;
 
 namespace Reviews.Infrastructure.Seeding;
 
-/// <summary>Ідемпотентний сідер початкових даних для MongoDB.</summary>
 public sealed class MongoDataSeeder : IDataSeeder
 {
     private readonly MongoDbContext _context;

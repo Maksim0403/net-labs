@@ -4,7 +4,6 @@ using Reviews.Application.Commands;
 
 namespace Reviews.Application.Validators;
 
-/// <summary>Валідатор команди оновлення відгуку з перевіркою формату ObjectId.</summary>
 public sealed class UpdateReviewCommandValidator : AbstractValidator<UpdateReviewCommand>
 {
     public UpdateReviewCommandValidator()

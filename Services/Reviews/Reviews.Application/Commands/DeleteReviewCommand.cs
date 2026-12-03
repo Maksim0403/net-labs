@@ -5,7 +5,6 @@ using Reviews.Domain.Repositories;
 
 namespace Reviews.Application.Commands;
 
-/// <summary>Команда видалення відгуку за ідентифікатором і очікуваною версією.</summary>
 public sealed record DeleteReviewCommand(string Id, int Version) : ICommand<Unit>;
 
 public sealed class DeleteReviewCommandHandler : IRequestHandler<DeleteReviewCommand, Unit>

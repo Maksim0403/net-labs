@@ -7,7 +7,6 @@ using Reviews.Domain.Repositories;
 
 namespace Reviews.Application.Commands;
 
-/// <summary>Команда додавання коментаря до відгуку.</summary>
 public sealed record AddCommentCommand(
     string ReviewId,
     string Author,

@@ -8,7 +8,6 @@ using Reviews.Infrastructure.Context;
 
 namespace Reviews.Infrastructure.Repositories;
 
-/// <summary>Репозиторій відгуків на базі MongoDB Driver з оптимістичною конкурентністю та проєкцією в DTO.</summary>
 public sealed class ReviewRepository : MongoRepository<Review>, IReviewRepository
 {
     public ReviewRepository(MongoDbContext context) : base(context, "reviews")

@@ -6,7 +6,6 @@ using Reviews.Infrastructure.Context;
 
 namespace Reviews.Infrastructure.Repositories;
 
-/// <summary>Репозиторій обговорень на базі MongoDB Driver.</summary>
 public sealed class DiscussionRepository : MongoRepository<Discussion>, IDiscussionRepository
 {
     public DiscussionRepository(MongoDbContext context) : base(context, "discussions")

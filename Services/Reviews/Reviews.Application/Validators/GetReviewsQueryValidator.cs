@@ -3,7 +3,6 @@ using Reviews.Application.Queries;
 
 namespace Reviews.Application.Validators;
 
-/// <summary>Валідатор запиту пагінації та фільтрації списку відгуків.</summary>
 public sealed class GetReviewsQueryValidator : AbstractValidator<GetReviewsQuery>
 {
     public GetReviewsQueryValidator()

@@ -27,7 +27,6 @@ public sealed class CourierService(
     IEventPublisher? publisher = null,
     ICorrelationContext? correlation = null) : ICourierService
 {
-    // Cache-aside: перевірка кешу -> БД при промаху -> запис у кеш
     public async Task<CourierDetailsDto> GetByIdAsync(long id, CancellationToken ct = default)
     {
         var key = $"fleet:courier:{id}";
@@ -46,7 +45,6 @@ public sealed class CourierService(
         return cached ?? throw new EntityNotFoundException($"Courier {id} not found");
     }
 
-    // Фільтрація, сортування й Skip/Take виконуються в SQL через специфікації
     public async Task<PagedResult<CourierDto>> GetListAsync(CourierQuery query, CancellationToken ct = default)
     {
         var page = Math.Max(1, query.Page);
@@ -63,15 +61,13 @@ public sealed class CourierService(
         _ = await uow.Warehouses.GetByIdAsync(input.WarehouseId, ct)
             ?? throw new EntityNotFoundException($"Warehouse {input.WarehouseId} not found");
 
-        // правило, якому потрібні дані з БД
         if (await uow.Couriers.ExistsByPhoneAsync(input.Phone, ct))
             throw new ConflictException($"Courier with phone '{input.Phone}' already exists");
 
         var courier = new Courier(input.WarehouseId, input.FullName.Trim(), input.Phone.Trim());
         await uow.Couriers.AddAsync(courier, ct);
-        await uow.SaveChangesAsync(ct);   // один виклик наприкінці операції
+        await uow.SaveChangesAsync(ct);  
 
-        // Інвалідація кешу одразу після запису
         await cache.RemoveAsync($"fleet:courier:{courier.Id}", "CourierCreated", ct);
 
         return mapper.Map<CourierDto>(courier);
@@ -85,7 +81,6 @@ public sealed class CourierService(
         courier.Update(input.FullName.Trim(), input.Phone.Trim());
         await uow.SaveChangesAsync(ct);
 
-        // Публікація події про оновлення кур'єра для синхронізації копій даних (Лаб. 08, Критерії 6, 10)
         if (publisher is not null)
         {
             await publisher.PublishAsync(
@@ -98,7 +93,6 @@ public sealed class CourierService(
                 ct);
         }
 
-        // Інвалідація кешу одразу після запису
         await cache.RemoveAsync($"fleet:courier:{id}", "CourierUpdated", ct);
 
         return mapper.Map<CourierDto>(courier);
@@ -111,14 +105,12 @@ public sealed class CourierService(
         var zone = await uow.Zones.GetByIdAsync(zoneId, ct)
             ?? throw new EntityNotFoundException($"Zone {zoneId} not found");
 
-        courier.AssignToZone(zone);       // DomainException -> 409, якщо вже призначений
+        courier.AssignToZone(zone);      
         await uow.SaveChangesAsync(ct);
 
-        // Інвалідація кешу одразу після запису
         await cache.RemoveAsync($"fleet:courier:{courierId}", "CourierAssignedToZone", ct);
     }
 
-    // LINQ to Entities для M:N через проміжну сутність
     public async Task<IReadOnlyList<CourierDto>> GetAssignedToZoneSinceAsync(string zoneName, DateTime since, CancellationToken ct = default)
     {
         var couriers = await uow.CourierZones.GetCouriersAssignedSinceAsync(zoneName, since, ct);

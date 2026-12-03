@@ -2,8 +2,7 @@ using System.Diagnostics.Metrics;
 
 namespace Fleet.Api.Metrics;
 
-// Клас бізнес-метрик з лічильниками через IMeterFactory (Частина 2.1-2.4, Критерії 5, 7)
-public class FleetMetrics
+=public class FleetMetrics
 {
     private readonly Counter<long> _couriersViewed;
     private readonly Histogram<double> _operationDuration;

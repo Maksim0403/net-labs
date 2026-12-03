@@ -8,7 +8,6 @@ using Reviews.Infrastructure.Context;
 
 namespace Reviews.Infrastructure.Queries;
 
-/// <summary>Реалізація оптимізованих запитів читання з пагінацією та проєкцією безпосередньо на боці MongoDB.</summary>
 public sealed class ReviewQueries : IReviewQueries
 {
     private readonly MongoDbContext _context;
@@ -59,7 +58,6 @@ public sealed class ReviewQueries : IReviewQueries
 
         var totalCount = await _context.Reviews.CountDocumentsAsync(combinedFilter, cancellationToken: ct);
 
-        // Пагінація та сортування на боці MongoDB через SortByDescending, Skip і Limit
         var reviews = await _context.Reviews.Find(combinedFilter)
             .SortByDescending(r => r.CreatedAt)
             .Skip((query.Page - 1) * query.PageSize)

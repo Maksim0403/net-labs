@@ -4,7 +4,6 @@ using Reviews.Application.DTOs;
 
 namespace Reviews.Application.Queries;
 
-/// <summary>Запит отримання відгуку за його ідентифікатором.</summary>
 public sealed record GetReviewByIdQuery(string Id) : IQuery<ReviewDto?>;
 
 public sealed class GetReviewByIdQueryHandler : IRequestHandler<GetReviewByIdQuery, ReviewDto?>

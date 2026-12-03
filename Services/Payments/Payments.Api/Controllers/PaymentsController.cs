@@ -17,9 +17,7 @@ public class PaymentsController : ControllerBase
         new { Id = 2L, Amount = 350.50m, Currency = "UAH", Status = "Completed", Description = "Доставка №2", CreatedAt = DateTime.UtcNow.AddHours(-1) }
     };
 
-    /// <summary>
-    /// Отримання списку платежів (Таблиця 10: payments:read, дозволено ЛИШЕ admin).
-    /// </summary>
+   
     [HttpGet]
     [RequirePermission("payments:read")]
     public IActionResult GetPayments()
@@ -27,9 +25,6 @@ public class PaymentsController : ControllerBase
         return Ok(DummyPayments);
     }
 
-    /// <summary>
-    /// Проведення платежу (Таблиця 10: payments:process, дозволено ЛИШЕ admin).
-    /// </summary>
     [HttpPost("process")]
     [RequirePermission("payments:process")]
     public IActionResult ProcessPayment([FromBody] ProcessPaymentRequest request)
@@ -47,9 +42,6 @@ public class PaymentsController : ControllerBase
         return Ok(new { Message = "Платіж успішно оброблено.", Payment = payment });
     }
 
-    /// <summary>
-    /// Повернення коштів (Таблиця 10: payments:refund, дозволено ЛИШЕ admin).
-    /// </summary>
     [HttpPost("refund")]
     [RequirePermission("payments:refund")]
     public IActionResult RefundPayment([FromBody] RefundPaymentRequest request)

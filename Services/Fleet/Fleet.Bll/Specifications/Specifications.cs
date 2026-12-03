@@ -4,7 +4,6 @@ using Fleet.Domain.Entities;
 
 namespace Fleet.Bll.Specifications;
 
-/// <summary>Спільні критерії й сортування, щоб Count і List використовували ті самі умови.</summary>
 internal static class CourierSpecs
 {
     public static void ApplyCriteria(ISpecificationBuilder<Courier> query, CourierQuery q)
@@ -42,13 +41,11 @@ internal static class CourierSpecs
     }
 }
 
-/// <summary>Лише критерії, без Skip/Take: за нею рахується totalCount усіх записів.</summary>
 public class CouriersFilterSpec : Specification<Courier>
 {
     public CouriersFilterSpec(CourierQuery q) => CourierSpecs.ApplyCriteria(Query, q);
 }
 
-/// <summary>Критерії + Include + сортування + Skip/Take: SQL повертає лише одну сторінку.</summary>
 public class CouriersPageSpec : Specification<Courier>
 {
     public CouriersPageSpec(CourierQuery q, int page, int pageSize)
@@ -61,7 +58,6 @@ public class CouriersPageSpec : Specification<Courier>
     }
 }
 
-/// <summary>Нескасовані маршрути кур'єра на дату (правило "не два маршрути на день").</summary>
 public class RoutesByCourierAndDateSpec : Specification<Route>
 {
     public RoutesByCourierAndDateSpec(long courierId, DateOnly date)

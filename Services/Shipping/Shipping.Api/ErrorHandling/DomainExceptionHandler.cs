@@ -3,7 +3,6 @@ using Shipping.Domain.Exceptions;
 
 namespace Shipping.Api.ErrorHandling;
 
-/// <summary>Централізована обробка помилок (ProblemDetails).</summary>
 public sealed class DomainExceptionHandler : IExceptionHandler
 {
     private readonly IProblemDetailsService _problemDetails;

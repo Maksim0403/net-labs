@@ -4,7 +4,6 @@ using Microsoft.Extensions.Logging;
 
 namespace Reviews.Application.Behaviors;
 
-/// <summary>Поведінка пайплайну для відстеження часу виконання та попередження про повільні запити.</summary>
 public sealed class PerformanceBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
     where TRequest : notnull
 {

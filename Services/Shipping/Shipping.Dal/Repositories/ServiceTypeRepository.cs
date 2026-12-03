@@ -6,13 +6,11 @@ using Shipping.Domain.Models;
 
 namespace Shipping.Dal.Repositories;
 
-/// <summary>Один із двох репозиторіїв на Dapper (Крок B.2). Спільний CRUD — у BaseDapperRepository.</summary>
 public sealed class ServiceTypeRepository : BaseDapperRepository<ServiceType>, IServiceTypeRepository
 {
     public ServiceTypeRepository(SqlConnection connection, Func<SqlTransaction?> currentTransaction)
         : base(connection, currentTransaction, "dbo.ServiceTypes", "ServiceTypeId") { }
 
-    // Перевизначено, бо базовий SELECT * не підставляє alias ServiceTypeId -> Id
     public override async Task<ServiceType?> GetByIdAsync(long id, CancellationToken ct = default)
     {
         const string sql = @"

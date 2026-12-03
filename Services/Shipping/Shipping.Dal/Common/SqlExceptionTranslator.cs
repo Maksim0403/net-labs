@@ -3,7 +3,6 @@ using Shipping.Domain.Exceptions;
 
 namespace Shipping.Dal.Common;
 
-/// <summary>Перетворює помилки SQL Server на доменні винятки.</summary>
 public static class SqlExceptionTranslator
 {
     public static Exception Translate(SqlException ex) => ex.Number switch

@@ -4,7 +4,6 @@ using Reviews.Domain.Exceptions;
 
 namespace Reviews.Domain.Entities;
 
-/// <summary>Доменна сутність інциденту доставки.</summary>
 public sealed class Incident : BaseEntity
 {
     public long ShipmentId { get; private set; }

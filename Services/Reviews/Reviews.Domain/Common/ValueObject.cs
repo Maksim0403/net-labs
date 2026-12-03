@@ -1,6 +1,5 @@
 namespace Reviews.Domain.Common;
 
-/// <summary>Базовий об'єкт-значення з порівнянням за компонентами рівності.</summary>
 public abstract class ValueObject
 {
     protected abstract IEnumerable<object?> GetEqualityComponents();

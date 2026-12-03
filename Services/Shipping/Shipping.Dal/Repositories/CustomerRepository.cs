@@ -6,7 +6,6 @@ using Shipping.Domain.Models;
 
 namespace Shipping.Dal.Repositories;
 
-/// <summary>Репозиторій клієнтів на чистому ADO.NET.</summary>
 public sealed class CustomerRepository : RepositoryBase, ICustomerRepository
 {
     public CustomerRepository(SqlConnection connection, Func<SqlTransaction?> currentTransaction)

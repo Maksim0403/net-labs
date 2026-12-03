@@ -10,9 +10,7 @@ using Platform.EventBus.Tracing;
 
 namespace Reviews.WebApi.IntegrationEvents;
 
-/// <summary>
-/// Фоновий споживач подій для черги reviews.catalog-sync (Лабораторна 08).
-/// </summary>
+
 public class ReviewsCatalogEventsConsumer : BackgroundService
 {
     private const string QueueName = "reviews.catalog-sync";

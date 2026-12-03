@@ -4,9 +4,6 @@ using Reviews.Domain.Repositories;
 
 namespace Reviews.WebApi.IntegrationEvents;
 
-/// <summary>
-/// Обробник події оновлення кур'єра для синхронізації денормалізованого імені в колекції відгуків.
-/// </summary>
 public class CourierUpdatedHandler(
     IReviewRepository reviewRepository,
     IProcessedEventRepository processedEventRepository,

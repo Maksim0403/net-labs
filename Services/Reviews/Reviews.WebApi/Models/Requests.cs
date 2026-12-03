@@ -2,7 +2,6 @@ using Reviews.Application.DTOs;
 
 namespace Reviews.WebApi.Models;
 
-/// <summary>Модель запиту на створення відгуку.</summary>
 public sealed record CreateReviewRequest(
     long ShipmentId,
     long CustomerId,
@@ -14,7 +13,6 @@ public sealed record CreateReviewRequest(
     ReviewCriteriaDto? Criteria = null
 );
 
-/// <summary>Модель запиту на оновлення відгуку.</summary>
 public sealed record UpdateReviewRequest(
     int Rating,
     string Text,
@@ -22,7 +20,6 @@ public sealed record UpdateReviewRequest(
     int Version
 );
 
-/// <summary>Модель запиту на додавання коментаря.</summary>
 public sealed record AddCommentRequest(
     string Author,
     string Text,

@@ -10,9 +10,6 @@ using Platform.EventBus.Tracing;
 
 namespace Shipping.Api.IntegrationEvents;
 
-/// <summary>
-/// Фоновий споживач подій каталогу для черги orders.catalog-sync (Лабораторна 08).
-/// </summary>
 public class CatalogEventsConsumer : BackgroundService
 {
     private const string QueueName = "orders.catalog-sync";
@@ -39,10 +36,8 @@ public class CatalogEventsConsumer : BackgroundService
         {
             _channel = await _connection.CreateChannelAsync(cancellationToken: stoppingToken);
 
-            // Декларативна топологія: topic exchange, черги, bindings, DLX/DLQ (Частина 1.3, Критерій 3)
             await Platform.EventBus.Topology.Topology.DeclareTopologyAsync(_channel, stoppingToken);
 
-            // Обмежуємо кількість невичитаних повідомлень на одного споживача
             await _channel.BasicQosAsync(prefetchSize: 0, prefetchCount: 10, global: false, cancellationToken: stoppingToken);
 
             var consumer = new AsyncEventingBasicConsumer(_channel);
@@ -56,7 +51,6 @@ public class CatalogEventsConsumer : BackgroundService
 
             logger.LogInformation("CatalogEventsConsumer started listening on {Queue}", QueueName);
 
-            // Очікуємо зупинки сервісу
             await Task.Delay(Timeout.Infinite, stoppingToken);
         }
         catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
@@ -98,7 +92,6 @@ public class CatalogEventsConsumer : BackgroundService
             }
             else
             {
-                // За замовчуванням або для ProductPriceChangedEvent
                 var e = JsonSerializer.Deserialize<ProductPriceChangedEvent>(ea.Body.Span, JsonDefaults.Options)
                         ?? throw new JsonException("Empty message");
 
@@ -106,7 +99,6 @@ public class CatalogEventsConsumer : BackgroundService
                     .HandleAsync(e, CancellationToken.None);
             }
 
-            // Ручне підтвердження після успішної обробки
             await _channel!.BasicAckAsync(ea.DeliveryTag, multiple: false);
             logger.LogInformation("Acknowledged message {MessageId}", ea.BasicProperties.MessageId);
         }

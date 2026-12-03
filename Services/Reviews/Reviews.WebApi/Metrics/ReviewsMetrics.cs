@@ -2,7 +2,6 @@ using System.Diagnostics.Metrics;
 
 namespace Reviews.WebApi.Metrics;
 
-// Клас бізнес-метрик з лічильниками через IMeterFactory (Частина 2.1-2.4, Критерії 6, 7)
 public class ReviewsMetrics
 {
     private readonly Counter<long> _reviewsCreated;

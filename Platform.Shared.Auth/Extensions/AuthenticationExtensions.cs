@@ -29,10 +29,7 @@ public static class AuthenticationExtensions
     public const string IdentityServerScheme = "IdentityServer";
     public const string KeycloakScheme = "Keycloak";
 
-    /// <summary>
-    /// Реєструє мульти-issuer JWT автентифікацію (ASP.NET Identity JWT, Duende IdentityServer, Keycloak)
-    /// з повною валідацією issuer, audience, lifetime та signing key, плюс permission-based авторизацію.
-    /// </summary>
+  
     public static IServiceCollection AddPlatformAuth(
         this IServiceCollection services,
         IConfiguration configuration,

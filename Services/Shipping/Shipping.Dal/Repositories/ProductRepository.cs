@@ -5,7 +5,6 @@ using Shipping.Dal.Abstractions;
 
 namespace Shipping.Dal.Repositories;
 
-/// <summary>Реалізація реплікації знімка товару в базі замовлень/доставки.</summary>
 public sealed class ProductRepository : IProductRepository
 {
     private readonly SqlConnection _connection;

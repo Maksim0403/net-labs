@@ -5,9 +5,7 @@ namespace Keycloak.IaC;
 
 public static class ClientFactoryExtensions
 {
-    /// <summary>
-    /// Фабричний метод для створення клієнта Authorization Code Flow (Postman, Swagger тощо).
-    /// </summary>
+   
     public static Client CreateAuthorizationCodeClient(
         string name,
         Input<string> realmId,
@@ -42,9 +40,6 @@ public static class ClientFactoryExtensions
         return new Client(name, clientArgs);
     }
 
-    /// <summary>
-    /// Фабричний метод для створення клієнта Client Credentials Flow (M2M / Service-to-Service, Aggregator).
-    /// </summary>
     public static Client CreateClientCredentialsClient(
         string name,
         Input<string> realmId,
@@ -69,9 +64,6 @@ public static class ClientFactoryExtensions
         });
     }
 
-    /// <summary>
-    /// Фабричний метод для створення Resource Server з Authorization Services.
-    /// </summary>
     public static Client CreateResourceServer(
         string name,
         Input<string> realmId,
@@ -94,9 +86,6 @@ public static class ClientFactoryExtensions
         });
     }
 
-    /// <summary>
-    /// Extension-метод для додавання Audience Protocol Mapper до клієнта.
-    /// </summary>
     public static AudienceProtocolMapper AddAudienceMapper(
         this Client client,
         string name,
@@ -114,9 +103,6 @@ public static class ClientFactoryExtensions
         });
     }
 
-    /// <summary>
-    /// Extension-метод для прив'язки default client scopes.
-    /// </summary>
     public static ClientDefaultScopes AddDefaultScopes(
         this Client client,
         string name,

@@ -3,7 +3,6 @@ using Microsoft.Extensions.Logging;
 
 namespace Reviews.Application.Behaviors;
 
-/// <summary>Поведінка пайплайну для структурованого логування запитів і відповідей.</summary>
 public sealed class LoggingBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
     where TRequest : notnull
 {

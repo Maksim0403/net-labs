@@ -3,7 +3,6 @@ using Reviews.Domain.Exceptions;
 
 namespace Reviews.Domain.ValueObjects;
 
-/// <summary>Незмінна оцінка від 1 до 5.</summary>
 public sealed class Rating : ValueObject
 {
     public int Value { get; }

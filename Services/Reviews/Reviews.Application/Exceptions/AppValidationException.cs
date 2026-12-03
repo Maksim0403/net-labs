@@ -2,7 +2,6 @@ using FluentValidation.Results;
 
 namespace Reviews.Application.Exceptions;
 
-/// <summary>Виняток валідації рівня застосунку з групуванням помилок за полями.</summary>
 public sealed class AppValidationException : Exception
 {
     public IDictionary<string, string[]> Errors { get; }

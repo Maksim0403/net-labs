@@ -3,7 +3,6 @@ using FluentValidation;
 
 namespace Fleet.Bll.Validators;
 
-// Складніші правила, яких не виразити DataAnnotations. Прості (Required, Range, довжина) лишаються на DTO.
 public class CreateCourierDtoValidator : AbstractValidator<CreateCourierDto>
 {
     public CreateCourierDtoValidator()

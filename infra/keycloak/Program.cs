@@ -8,7 +8,6 @@ using Keycloak.IaC;
 
 return await Deployment.RunAsync(() =>
 {
-    // 1. Опис Realm: DevRealmDrivers (Критерій 11)
     var realm = new Realm("dev-realm", new RealmArgs
     {
         RealmName = "DevRealmDrivers",
@@ -20,7 +19,6 @@ return await Deployment.RunAsync(() =>
         VerifyEmail = false
     });
 
-    // 2. Resource Servers (orders-api, products-api, payments-api) (Критерій 11)
     var ordersResourceServer = ClientFactoryExtensions.CreateResourceServer(
         "orders-rs", realm.Id, "orders-api", "orders_secret_123");
 
@@ -30,8 +28,7 @@ return await Deployment.RunAsync(() =>
     var paymentsResourceServer = ClientFactoryExtensions.CreateResourceServer(
         "payments-rs", realm.Id, "payments-api", "payments_secret_123");
 
-    // 3. Створення Scopes для кожного Resource Server (Таблиця 6)
-    // orders-api scopes
+    
     string[] ordersScopes = ["orders:read", "orders:create", "orders:update", "orders:delete", "orders:approve"];
     var ordersScopeResources = new Dictionary<string, ClientAuthorizationScope>();
     foreach (var scopeName in ordersScopes)
@@ -45,7 +42,6 @@ return await Deployment.RunAsync(() =>
         });
     }
 
-    // products-api scopes
     string[] productsScopes = ["products:read", "products:create", "products:update", "products:delete", "products:publish"];
     var productsScopeResources = new Dictionary<string, ClientAuthorizationScope>();
     foreach (var scopeName in productsScopes)
@@ -59,7 +55,6 @@ return await Deployment.RunAsync(() =>
         });
     }
 
-    // payments-api scopes
     string[] paymentsScopes = ["payments:read", "payments:process", "payments:refund"];
     var paymentsScopeResources = new Dictionary<string, ClientAuthorizationScope>();
     foreach (var scopeName in paymentsScopes)
@@ -73,7 +68,6 @@ return await Deployment.RunAsync(() =>
         });
     }
 
-    // 4. Створення Realm-ролей (admin, manager, user, guest) (Критерій 11)
     var adminRole = new Role("role-admin", new RoleArgs
     {
         RealmId = realm.Id,
@@ -102,8 +96,6 @@ return await Deployment.RunAsync(() =>
         Description = "Гість — лише публічний перегляд продуктів"
     });
 
-    // 4.1. Permission Policies та Scope Permissions за матрицею (Таблиця 7)
-    // Для кожного Resource Server створюємо Role Policies (admin, manager, user, guest)
     var rolePolicies = new Dictionary<string, ClientRolePolicy>();
     var resourceServers = new (string Key, Client Rs)[]
     {
@@ -143,8 +135,6 @@ return await Deployment.RunAsync(() =>
         }
     }
 
-    // Призначення scopes ролям на кожному Resource Server:
-    // orders-api: admin (всі), manager (read, update, approve), user (read, create), guest (—)
     var ordersMatrix = new Dictionary<string, string[]>
     {
         ["orders:read"] = ["admin", "manager", "user"],
@@ -169,7 +159,6 @@ return await Deployment.RunAsync(() =>
         });
     }
 
-    // products-api: admin (всі), manager (read, update, publish), user (read), guest (read)
     var productsMatrix = new Dictionary<string, string[]>
     {
         ["products:read"] = ["admin", "manager", "user", "guest"],
@@ -194,7 +183,6 @@ return await Deployment.RunAsync(() =>
         });
     }
 
-    // payments-api: ЛИШЕ admin! (manager, user, guest не мають доступу)
     foreach (var scopeName in paymentsScopes)
     {
         _ = new ClientAuthorizationPermission($"perm-{scopeName}", new ClientAuthorizationPermissionArgs
@@ -208,8 +196,6 @@ return await Deployment.RunAsync(() =>
         });
     }
 
-    // 5. Clients через фабрику (Критерій 12)
-    // Postman — Authorization Code Flow
     var postmanClient = ClientFactoryExtensions.CreateAuthorizationCodeClient(
         "client-postman",
         realm.Id,
@@ -218,7 +204,6 @@ return await Deployment.RunAsync(() =>
         clientSecret: "postman_secret_123",
         requirePkce: false);
 
-    // Swagger UI — Public Client з PKCE
     var swaggerClient = ClientFactoryExtensions.CreateAuthorizationCodeClient(
         "client-swagger",
         realm.Id,
@@ -227,20 +212,17 @@ return await Deployment.RunAsync(() =>
         clientSecret: null,
         requirePkce: true);
 
-    // Aggregator / BFF — Client Credentials Flow
     var aggregatorClient = ClientFactoryExtensions.CreateClientCredentialsClient(
         "client-aggregator",
         realm.Id,
         "orders.aggregator",
         "aggregator_secret_123");
 
-    // 6. Protocol Mappers та Default Scopes через extension-методи (Критерій 12)
     _ = postmanClient.AddAudienceMapper("orders-audience-mapper", realm.Id, "orders-api");
     _ = swaggerClient.AddAudienceMapper("swagger-audience-mapper", realm.Id, "orders-api");
     _ = aggregatorClient.AddAudienceMapper("aggregator-audience-mapper", realm.Id, "orders-api");
     _ = postmanClient.AddDefaultScopes("postman-default-scopes", realm.Id, new InputList<string> { "openid", "profile", "email", "roles" });
 
-    // 7. Тестові користувачі для кожної ролі (Критерій 12)
     var aliceUser = new User("user-alice", new UserArgs
     {
         RealmId = realm.Id,
@@ -333,7 +315,6 @@ return await Deployment.RunAsync(() =>
         RoleIds = new InputList<string> { guestRole.Id }
     });
 
-    // 8. Stack Outputs (Критерій 12)
     return new Dictionary<string, object?>
     {
         ["RealmUrl"] = Output.Format($"http://localhost:8080/realms/{realm.RealmName}"),

@@ -2,7 +2,6 @@ using System.Diagnostics.Metrics;
 
 namespace Shipping.Api.Metrics;
 
-// Клас бізнес-метрик з лічильниками через IMeterFactory (Частина 2.1-2.4, Критерії 5, 7)
 public class ShippingMetrics
 {
     private readonly Counter<long> _shipmentsCreated;

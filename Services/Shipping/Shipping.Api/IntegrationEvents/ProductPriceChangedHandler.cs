@@ -4,10 +4,6 @@ using Shipping.Dal.Abstractions;
 
 namespace Shipping.Api.IntegrationEvents;
 
-/// <summary>
-/// Сервіс замовлень (Лаб. 02): оновлює локальну копію довідника Products (політика з Лаб. 01).
-/// Ідемпотентна обробка події зміни ціни товару.
-/// </summary>
 public class ProductPriceChangedHandler(IUnitOfWork uow, ILogger<ProductPriceChangedHandler> logger)
 {
     public async Task HandleAsync(ProductPriceChangedEvent e, CancellationToken ct)

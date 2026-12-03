@@ -7,9 +7,6 @@ using Platform.Shared.Auth.Policies;
 
 namespace Platform.Shared.Auth.Permissions;
 
-/// <summary>
-/// Вимога наявності конкретного дозволу (permission / scope) у токені.
-/// </summary>
 public class PermissionRequirement : IAuthorizationRequirement
 {
     public string Permission { get; }
@@ -20,9 +17,6 @@ public class PermissionRequirement : IAuthorizationRequirement
     }
 }
 
-/// <summary>
-/// Атрибут для захисту ендпоінтів permission-based авторизацією: [RequirePermission("orders:read")].
-/// </summary>
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method, AllowMultiple = true)]
 public class RequirePermissionAttribute : AuthorizeAttribute
 {
@@ -34,12 +28,6 @@ public class RequirePermissionAttribute : AuthorizeAttribute
     }
 }
 
-/// <summary>
-/// Обробник перевірки дозволів:
-/// 1) Читає claim authorization.permissions (Keycloak Authorization Services).
-/// 2) Читає scope / scp / permission claims (Duende IdentityServer).
-/// 3) За відсутності authorization-claim перевіряє матрицю ролей (ASP.NET Identity JWT).
-/// </summary>
 public class PermissionAuthorizationHandler : AuthorizationHandler<PermissionRequirement>
 {
     protected override Task HandleRequirementAsync(
@@ -50,7 +38,6 @@ public class PermissionAuthorizationHandler : AuthorizationHandler<PermissionReq
             return Task.CompletedTask;
         }
 
-        // 1. Якщо у токені є Keycloak claim "authorization" з "permissions" — перевіряємо його строго
         var authClaim = context.User.FindFirst("authorization")?.Value;
         if (!string.IsNullOrEmpty(authClaim))
         {
@@ -62,7 +49,6 @@ public class PermissionAuthorizationHandler : AuthorizationHandler<PermissionReq
             return Task.CompletedTask;
         }
 
-        // 2. Перевірка прямого claim "permission"
         if (context.User.FindAll("permission")
             .Any(p => string.Equals(p.Value, requirement.Permission, StringComparison.OrdinalIgnoreCase)))
         {
@@ -70,7 +56,6 @@ public class PermissionAuthorizationHandler : AuthorizationHandler<PermissionReq
             return Task.CompletedTask;
         }
 
-        // 3. Перевірка OAuth2 scopes ("scope" / "scp") — підтримка Duende IdentityServer (наприклад, orders.read / orders_api)
         var scopes = context.User.FindAll("scope")
             .Concat(context.User.FindAll("scp"))
             .SelectMany(c => c.Value.Split(' ', StringSplitOptions.RemoveEmptyEntries))
@@ -82,7 +67,6 @@ public class PermissionAuthorizationHandler : AuthorizationHandler<PermissionReq
             return Task.CompletedTask;
         }
 
-        // 4. Перевірка ролей за матрицею (ASP.NET Identity JWT або Keycloak realm_access без UMA-claim)
         var roles = GetUserRoles(context.User);
         foreach (var role in roles)
         {
@@ -138,7 +122,6 @@ public class PermissionAuthorizationHandler : AuthorizationHandler<PermissionReq
             return true;
         }
 
-        // Мапінг colon-нотації (orders:read) у dot-нотацію IdentityServer (orders.read / orders.write)
         var dotPermission = requiredPermission.Replace(':', '.');
         if (scopes.Contains(dotPermission))
         {
@@ -202,9 +185,6 @@ public class PermissionAuthorizationHandler : AuthorizationHandler<PermissionReq
     }
 }
 
-/// <summary>
-/// Динамічний провайдер політик авторизації для підтримки [RequirePermission("...")].
-/// </summary>
 public class PermissionPolicyProvider : IAuthorizationPolicyProvider
 {
     private readonly DefaultAuthorizationPolicyProvider _fallbackPolicyProvider;
@@ -246,7 +226,6 @@ public static class PermissionAuthorizationExtensions
             options.AddPolicy(AuthorizationPolicies.AdminOnly, p => p.RequireRole("Admin", "admin"));
             options.AddPolicy(AuthorizationPolicies.ManagerOnly, p => p.RequireRole("Manager", "manager", "Admin", "admin"));
 
-            // Scope-based політики для IdentityServer (Ч.2)
             options.AddPolicy("orders.read", p => p.AddRequirements(new PermissionRequirement(AuthorizationPolicies.OrdersRead)));
             options.AddPolicy("orders.write", p => p.AddRequirements(new PermissionRequirement(AuthorizationPolicies.OrdersUpdate)));
             options.AddPolicy("products.read", p => p.AddRequirements(new PermissionRequirement(AuthorizationPolicies.ProductsRead)));

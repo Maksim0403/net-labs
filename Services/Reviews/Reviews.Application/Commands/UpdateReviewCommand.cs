@@ -8,7 +8,6 @@ using Reviews.Domain.ValueObjects;
 
 namespace Reviews.Application.Commands;
 
-/// <summary>Команда оновлення відгуку.</summary>
 public sealed record UpdateReviewCommand(
     string Id,
     int Rating,

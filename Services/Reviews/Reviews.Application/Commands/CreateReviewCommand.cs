@@ -11,7 +11,6 @@ using Reviews.Domain.ValueObjects;
 
 namespace Reviews.Application.Commands;
 
-/// <summary>Команда створення відгуку.</summary>
 public sealed record CreateReviewCommand(
     long ShipmentId,
     long CustomerId,
@@ -63,10 +62,8 @@ public sealed class CreateReviewCommandHandler : IRequestHandler<CreateReviewCom
             request.Text,
             criteria);
 
-        // 1) Збереження в базі даних
         await _repository.AddAsync(review, cancellationToken);
 
-        // 2) Публікація події лише після успішного збереження змін (Лаб. 08, Критерій 6)
         if (_publisher is not null)
         {
             await _publisher.PublishAsync(

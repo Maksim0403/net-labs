@@ -5,7 +5,6 @@ using Shipping.Dal.Abstractions;
 
 namespace Shipping.Dal.Repositories;
 
-/// <summary>Реалізація перевірки ідемпотентності через таблицю dbo.ProcessedEvents.</summary>
 public sealed class ProcessedEventRepository : IProcessedEventRepository
 {
     private readonly SqlConnection _connection;

@@ -5,7 +5,6 @@ using Shipping.Dal.Repositories;
 
 namespace Shipping.Dal;
 
-/// <summary>Unit of Work з одним з'єднанням і транзакцією (ReadCommitted).</summary>
 public sealed class UnitOfWork : IUnitOfWork
 {
     private readonly SqlConnection _connection;

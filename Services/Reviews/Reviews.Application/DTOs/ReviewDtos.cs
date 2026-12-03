@@ -1,6 +1,5 @@
 namespace Reviews.Application.DTOs;
 
-/// <summary>DTO відгуку для читання.</summary>
 public sealed class ReviewDto
 {
     public string Id { get; init; } = string.Empty;
@@ -18,7 +17,6 @@ public sealed class ReviewDto
     public DateTime? UpdatedAt { get; init; }
 }
 
-/// <summary>DTO критеріїв оцінки.</summary>
 public sealed class ReviewCriteriaDto
 {
     public int Speed { get; init; }
@@ -26,7 +24,6 @@ public sealed class ReviewCriteriaDto
     public int Packaging { get; init; }
 }
 
-/// <summary>DTO коментаря до відгуку.</summary>
 public sealed class ReviewCommentDto
 {
     public string Author { get; init; } = string.Empty;

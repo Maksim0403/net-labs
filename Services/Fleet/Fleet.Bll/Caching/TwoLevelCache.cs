@@ -17,7 +17,6 @@ public interface ITwoLevelCache
     Task RemoveAsync(string key, string reason, CancellationToken ct = default);
 }
 
-// Дворівневий кеш L1 (пам'ять) -> L2 (Redis) -> БД
 public class TwoLevelCache : ITwoLevelCache
 {
     private readonly IMemoryCache _memory;
@@ -37,7 +36,6 @@ public class TwoLevelCache : ITwoLevelCache
         _logger = logger;
     }
 
-    // Cache-aside: перевірка кешу -> БД при промаху -> запис у кеш
     public async Task<T?> GetOrCreateAsync<T>(
         string key,
         Func<Task<T?>> factory,
@@ -45,7 +43,6 @@ public class TwoLevelCache : ITwoLevelCache
         TimeSpan? l2Ttl = null,
         CancellationToken ct = default)
     {
-        // Рівень L1 (IMemoryCache)
         if (_memory.TryGetValue(key, out T? memoryValue))
         {
             _metrics.Hit("L1");
@@ -56,7 +53,6 @@ public class TwoLevelCache : ITwoLevelCache
         _metrics.Miss("L1");
         _logger.LogDebug("Cache miss {Key}", key);
 
-        // Рівень L2 (IDistributedCache / Redis)
         byte[]? redisBytes = null;
         try
         {
@@ -64,7 +60,6 @@ public class TwoLevelCache : ITwoLevelCache
         }
         catch (Exception ex)
         {
-            // Graceful degradation кешу Redis (Критерій 5)
             _logger.LogWarning(ex, "Redis unavailable, falling back to database for {Key}", key);
         }
 
@@ -76,7 +71,6 @@ public class TwoLevelCache : ITwoLevelCache
             var deserialized = JsonSerializer.Deserialize<T>(redisBytes);
             if (deserialized is not null)
             {
-                // L1 TTL коротший за L2
                 SetMemory(key, deserialized, l1Ttl ?? TimeSpan.FromMinutes(1));
                 return deserialized;
             }
@@ -87,14 +81,12 @@ public class TwoLevelCache : ITwoLevelCache
             _logger.LogDebug("Cache miss {Key}", key);
         }
 
-        // Читання з БД
         var dbValue = await factory();
         if (dbValue is null)
         {
             return default;
         }
 
-        // Рівні заповнюються на зворотному шляху: спершу L2, потім L1
         try
         {
             var l2Options = new DistributedCacheEntryOptions
@@ -105,16 +97,13 @@ public class TwoLevelCache : ITwoLevelCache
         }
         catch (Exception ex)
         {
-            // Graceful degradation кешу Redis (Критерій 5)
             _logger.LogWarning(ex, "Redis unavailable, value for {Key} not cached", key);
         }
 
-        // L1 TTL коротший за L2
         SetMemory(key, dbValue, l1Ttl ?? TimeSpan.FromMinutes(1));
         return dbValue;
     }
 
-    // Інвалідація кешу одразу після запису
     public async Task RemoveAsync(string key, string reason, CancellationToken ct = default)
     {
         _memory.Remove(key);
@@ -132,7 +121,6 @@ public class TwoLevelCache : ITwoLevelCache
 
     private void SetMemory<T>(string key, T value, TimeSpan ttl)
     {
-        // SlidingExpiration менший за AbsoluteExpiration; AbsoluteExpiration = ttl (L1 TTL коротший за L2)
         var sliding = TimeSpan.FromTicks(Math.Min(ttl.Ticks, TimeSpan.FromMinutes(1).Ticks));
         var options = new MemoryCacheEntryOptions
         {

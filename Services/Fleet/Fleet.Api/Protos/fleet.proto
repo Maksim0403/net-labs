@@ -3,7 +3,6 @@ syntax = "proto3";
 option csharp_namespace = "Fleet.Grpc";
 package fleet;
 
-// Читання даних автопарку та кур'єрів для внутрішніх сервісів
 service FleetService {
   rpc GetCourier (GetCourierRequest) returns (CourierReply);
   rpc GetCouriersByIds (GetCouriersByIdsRequest) returns (CouriersReply);

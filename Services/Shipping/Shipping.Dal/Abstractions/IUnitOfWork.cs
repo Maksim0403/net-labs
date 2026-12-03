@@ -2,7 +2,6 @@ using System.Data;
 
 namespace Shipping.Dal.Abstractions;
 
-/// <summary>Контракт Unit of Work з одним з'єднанням і транзакцією.</summary>
 public interface IUnitOfWork : IAsyncDisposable
 {
     ICustomerRepository Customers { get; }

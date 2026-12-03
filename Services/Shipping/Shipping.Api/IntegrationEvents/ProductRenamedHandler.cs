@@ -4,9 +4,6 @@ using Shipping.Dal.Abstractions;
 
 namespace Shipping.Api.IntegrationEvents;
 
-/// <summary>
-/// Сервіс замовлень: оновлює назву товару в локальній копії довідника Products (політика з Лаб. 01).
-/// </summary>
 public class ProductRenamedHandler(IUnitOfWork uow, ILogger<ProductRenamedHandler> logger)
 {
     public async Task HandleAsync(ProductRenamedEvent e, CancellationToken ct)

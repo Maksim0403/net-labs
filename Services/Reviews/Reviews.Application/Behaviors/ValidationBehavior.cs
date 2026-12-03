@@ -4,7 +4,6 @@ using Reviews.Application.Exceptions;
 
 namespace Reviews.Application.Behaviors;
 
-/// <summary>Поведінка пайплайну для автоматичної валідації запитів перед передачею в обробник.</summary>
 public sealed class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
     where TRequest : notnull
 {

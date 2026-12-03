@@ -19,7 +19,6 @@ public static class DependencyInjection
 {
     private static readonly ActivitySource MongoActivitySource = new("MongoDB.Driver", "1.0.0");
 
-    /// <summary>Реєстрація інфраструктурних сервісів MongoDB, репозиторіїв та сідерів.</summary>
     public static IServiceCollection AddInfrastructure(
         this IServiceCollection services,
         IConfiguration configuration)
